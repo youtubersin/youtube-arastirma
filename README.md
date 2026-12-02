@@ -1,6 +1,6 @@
 # YouTube araştırma skill'i
 
-Claude'a YouTube kanalı, niş, başlık ve yorum araştırması yaptıran Türkçe skill. "Bu kanalı incele" dersin; hangi videoların tuttuğunu, hangilerinin tutmadığını ve bundan ne öğreneceğini kanıtıyla çıkarır.
+Claude'a vidIQ verisiyle YouTube kanalı, niş, başlık ve yorum araştırması yaptıran Türkçe skill. "Bu kanalı incele" dersin; hangi videoların tuttuğunu, hangilerinin tutmadığını ve bundan ne öğreneceğini kanıtıyla çıkarır.
 
 Amaç kopyalamak değil. Tutanla tutmayanı yan yana koyup yapıyı anlamak.
 
@@ -32,27 +32,36 @@ Yeni bir oturum aç ve "@kanaladı kanalını sök" yaz. Betik için Python 3.8 
 ### Claude uygulaması
 `skills/youtube-arastirma` klasörünü zip yap ve Claude'un skill ayarlarından yükle. Menünün adı sürüme göre değişebilir.
 
-### vidIQ bağlantısı (önerilir, şart değil)
-Claude'da özel bağlayıcı ekle, adres: `https://mcp.vidiq.com/mcp`. Sonra vidIQ hesabınla giriş yap. Claude Code'da:
+### vidIQ bağlantısı (şart)
+Skill bütün veriyi vidIQ'dan alır; bağlantı yoksa araştırmaya başlamaz.
+
+**Claude Code:**
 ```bash
-claude mcp add --transport http vidiq https://mcp.vidiq.com/mcp
+claude mcp add --scope user --transport http vidiq https://mcp.vidiq.com/mcp
 ```
-Ardından `/mcp` yazıp giriş yap.
+Sonra `/mcp` yaz ve vidIQ hesabınla giriş yap.
 
-- vidIQ'nun [yardım sayfasına](https://support.vidiq.com/en/articles/15082430-vidiq-mcp) göre bağlantı ücretsiz plan dahil bütün planlarda var (3 Aralık 2026'da bakıldı). Araştırma çağrılarının çoğu 5 kredi. Aylık kredi plana göre değişir.
-- Bir kanal sökümü yaklaşık 20-40 kredi tutar. Skill başta tahmini söyler, 50 krediyi aşacaksa sorar.
-- vidIQ'ya üye olacaksan: https://vidiq.com/ersin (referans linkimdir; bu linkle üye olursan bana da destek olmuş olursun. Skill bu link olmadan da çalışır.)
+**Claude uygulaması:** özel bağlayıcı ekle, adres `https://mcp.vidiq.com/mcp`, giriş yap. Dizindeki hazır vidIQ bağlayıcısında bazı araçlar eksik olabilir; özel bağlayıcı araçların tamamını verir.
 
-### vidIQ olmadan
-Kanalın videolarını tabloya yazıp Claude'a ver. Kanal sökümü, risk, yorum, senaryo, başlık ve video fikri işleri için yol tarif edildi; benzer kanal taraması, puanlama ve sponsor araması yapılamaz.
+| vidIQ planı | Aylık kredi |
+|---|---|
+| Ücretsiz | 150 |
+| Pro | 1.000 |
+| Boost | 2.000'den başlıyor |
+| Max | 6.000'den başlıyor |
+
+Kaynak: vidIQ'nun [kredi sayfası](https://support.vidiq.com/en/articles/13928456-features-credits-by-plan) ve [bağlantı sayfası](https://support.vidiq.com/en/articles/15082430-vidiq-mcp), 3 Aralık 2026'da bakıldı; değişebilir. Araştırma çağrılarının çoğu 5 kredi. Bir kanal sökümü yaklaşık 20-40, niş kararı 50-80 kredi tutar. Skill başta tahmini söyler, 50 krediyi aşacaksa sorar.
+
+vidIQ'ya üye olacaksan: https://vidiq.com/ersin (referans linkimdir; bu linkle üye olursan bana da destek olmuş olursun. Skill hangi linkten üye olursan ol çalışır.)
 
 ## Hesap betiği
 
-Claude olmadan da kullanılır. Her videoyu kendi dönemindeki komşularıyla kıyaslar:
+Claude olmadan da kullanılır. Her videoyu kendi dönemindeki komşularıyla kıyaslar. Klonladığın klasörün içinden çalıştır:
 ```bash
+cd youtube-arastirma
 python3 skills/youtube-arastirma/scripts/komsu.py ornekler/silicon-row.tsv --bugun 2026-12-03 --bas 2026-10-27 --grup "gadgets,dumbest,banned"
 ```
-`--bas` dönüm noktası sonrasını ayırır, `--grup` formatları kıyaslar, `--hepsi` bütün çarpanları yazar.
+`--bas` dönüm noktası sonrasını ayırır, `--grup` formatları kıyaslar, `--hepsi` bütün çarpanları yazar. `--bugun` örnek veriyi 3 Aralık 2026'ya sabitler; kendi listende yazma, bugünün tarihi alınır. Kurulumdan sonra betik `~/.claude/skills/youtube-arastirma/scripts/komsu.py` yolunda da durur.
 
 Tablo satırı: `2026-11-03<TAB>508845<TAB>Video başlığı`
 
@@ -64,10 +73,10 @@ Tablo satırı: `2026-11-03<TAB>508845<TAB>Video başlığı`
 - Risk denetimi YouTube'un kararı değildir; temiz sonuç güvence sayılmaz.
 - Silinen ya da para kazanması kapanan kanalların verisine bakmaz.
 - YouTube ya da vidIQ'nun resmî aracı değildir.
-- **Denenenler (3 Aralık 2026, her biri bir ya da iki kez):** hesap betiği, kanal sökümü (gelir yolları hariç), niş kararı, risk denetimi, gelir katmanları, yorum, senaryo sökümü, başlık, sponsor araması, vidIQ'suz kanal sökümü ve başlık. Kapakta yalnız referans panosu ve fikir denendi; görsel üretimi ve kapak puanı denenmedi. Zip ile yükleme denenmedi. Hata görürsen Issues'a yaz.
+- **Denenenler (3 Aralık 2026, her biri bir ya da iki kez):** hesap betiği, kanal sökümü (gelir yolları hariç), niş kararı, risk denetimi, gelir katmanları, yorum, senaryo sökümü, başlık, sponsor araması, video fikri, vidIQ bağlantı komutu (giriş adımına kadar). Kapakta yalnız referans panosu ve fikir denendi; görsel üretimi ve kapak puanı denenmedi. Zip ile yükleme denenmedi. Hata görürsen Issues'a yaz.
 
 ## Lisans
-MIT. Skill klasöründeki iki lisans dosyası birlikte geçerlidir; kopyalarken ikisini de bırak.
+MIT. Skill klasöründe iki lisans dosyası var: biri bu reponun, diğeri yöntemin uyarlandığı MIT lisanslı kaynağın. İkisi birlikte geçerlidir; kopyalarken ikisini de bırak.
 
 ---
 Ersin Seven · [YouTube](https://www.youtube.com/@youtubersinn) · [X](https://x.com/youtubersinn) · [Skool topluluğu](https://www.skool.com/youtubersin-5566/about)

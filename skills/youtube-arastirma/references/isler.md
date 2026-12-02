@@ -47,7 +47,7 @@ Her adımı etiketle: kanca, söz, bedel, açık döngü, kanıt, yeniden kanca,
 Çıktı: zaman damgalı adımlar + boş iskelet. Metin kopyalanmaz, iskelet yeni konuya uygulanır.
 
 ## 7. Başlık kalıpları
-Veri: 2 `outliers` (biri konu, biri komşu niş; dil ayrı), finalistler için `score_title` (başlık başına 5). vidIQ yoksa kanıt yalnız kanalın tablosudur; puan yerine en iyi 3 başlık gerekçesiyle seçilir.
+Veri: 2 `outliers` (biri konu, biri komşu niş; dil ayrı), finalistler için `score_title` (başlık başına 5).
 vidIQ puanında birkaç puanlık fark karar sebebi değildir; eşitse kanalda daha az kullanılan kalıbı seç.
 Tutan başlığı kalıba çevir. Etiketle: **kanıtlı** (bu nişte ya da kendi kanalında tutmuş) / **denenmemiş**. 10 başlık, en az 4 farklı desen (gizli gerçek, kestirme, senin için denedim, uyarı, sırala/karşılaştır, tek kişiye konuş, büyük değişim), ≤60 karakter; boşluk yapımcının gururuyla değil izleyicinin isteğiyle dolar. **Kanıtlı** = kalıpta en az 3 olgun video ve yarıdan fazlası komşusunu geçmiş; daha azı "zayıf kanıt". Kanalın son 10 başlığı ile öneriler birlikte sayılınca tek kalıp yarıyı geçmesin (kalıp = boşluklu cümle iskeleti, tek kelime değil). Kanalın kendi kalıbı ayrı desen sayılabilir. Gerçek deneme ya da iddia isteyen başlığın yanına "yapılmalı" ya da "doğrulanmalı" yaz. En iyi 3-4 tanesi puanlanır.
 
@@ -61,12 +61,3 @@ Veri: 2 `outliers`: videonun **yeni açısı** ve izleyicinin **tanıdığı der
 
 ## Ek: Sponsor taraması
 `youtube_sponsorship_search`: benzer kanallara kim sponsor oluyor (`channelIds` ya da `niche` + `language`), kim tekrar geliyor (`sort: repeat_channels`). `channelIds` ile arama ortaklık (affiliate) linklerini de sayar; ücretli sponsorluk için `dealTypes: ["sponsorship"]` ver. Sonuç yok = tespit yok, sponsor yok demek değil. Çıktı: marka, ne satıyor, örnek video, neden uyar. İstenirse mesaj taslağı yazılır; gönderen kullanıcıdır.
-
-## vidIQ yoksa
-Araştırma elle verilen veriyle de yürür; kapsam daralır, bunu baştan söyle.
-1. **Video listesi:** kullanıcı kanalın Videolar sayfasından en az 15 uzun videoyu `tarih<TAB>izlenme<TAB>başlık` olarak verir. "3 hafta önce" gibi yaklaşık tarih kabul edilir ama yaklaşık diye işaretlenir. `1,4 Mn` gibi değer tam sayıya çevrilir (1400000).
-2. **Senaryo:** YouTube'da açıklamanın altındaki "Transkripti göster" metni yapıştırılır.
-3. **Yorum:** en az 3 videonun üst yorumları yapıştırılır.
-4. **Kendi kanalı:** YouTube Studio > Analizler > Gelişmiş mod > dışa aktar (CSV); gerekli sütunlar seçilip tabloya çevrilir.
-5. **Yalnız tablo varsa:** kanal sökümünde 1-3. adımlar yapılır. 4-6. adımlar, kapak ve süre için "bakılamadı: veri yok" yazılır, boşluk doldurulmaz. Sonda en çok 2 eksik veri istenir.
-Yapılabilen: kanal sökümü, risk denetimi, yorum, senaryo, başlık, video fikri. Eksik kalan: benzer kanal araması, öne çıkan video taraması, başlık ve kapak puanı, sponsor taraması. Niş kararı bu veriyle kesinleşmez.

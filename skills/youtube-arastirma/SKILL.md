@@ -1,6 +1,6 @@
 ---
 name: youtube-arastirma
-description: YouTube araştırması yapar (vidIQ ile ya da elle verilen tabloyla). Dokuz iş - kanal sökümü, niş sökümü ve gir/girme kararı, risk denetimi (tekrar eden içerik), gelir katmanları, yorum madenciliği, senaryo sökümü, başlık kalıpları, kapak fikirleri, video fikirleri; ayrıca sponsor taraması. Tetikleyiciler - "bu kanalı incele", "kanalı sök", "rakip analizi", "bu niş tutar mı", "kanalım riskte mi", "para kazanma kapanır mı", "gelirimi artır", "yorumlara bak", "izleyici ne istiyor", "senaryosunu çöz", "başlık öner", "kapak fikri", "video fikri", "kim sponsor oluyor".
+description: vidIQ bağlantısıyla YouTube araştırması yapar (vidIQ MCP gerekir). Dokuz iş - kanal sökümü, niş sökümü ve gir/girme kararı, risk denetimi (tekrar eden içerik), gelir katmanları, yorum madenciliği, senaryo sökümü, başlık kalıpları, kapak fikirleri, video fikirleri; ayrıca sponsor taraması. Tetikleyiciler - "bu kanalı incele", "kanalı sök", "rakip analizi", "bu niş tutar mı", "kanalım riskte mi", "para kazanma kapanır mı", "gelirimi artır", "yorumlara bak", "izleyici ne istiyor", "senaryosunu çöz", "başlık öner", "kapak fikri", "video fikri", "kim sponsor oluyor".
 license: MIT
 ---
 
@@ -11,17 +11,17 @@ Kullanıcının dilinde cevap ver; varsayılan Türkçe.
 ## Akış
 1. İşi seç ve **yalnız o işin** bölümünü oku: `references/isler.md`.
 2. Kullanıcının kendi kanalı, dili, kitlesi ve ölçütü belli değilse en çok iki soru sor. Söylediği ölçüt buradaki varsayılanları geçersiz kılar.
-3. vidIQ bağlıysa: araştırma çağrılarının çoğu 5 kredi. Başta tahmini söyle; 50 krediyi aşacaksa önce sor. Bakiyeyi `vidiq_balance` ile gör (ücretsiz). Aynı veriyi iki kez çekme. Sonda harcananı yaz.
-4. vidIQ bağlı değilse `references/isler.md` içindeki "vidIQ yoksa" bölümüne geç. Olmayan veriyi tahmin etme.
+3. **vidIQ şart.** Önce `vidiq_balance` çağır (kredi harcamaz). Araç yoksa ya da giriş istenirse araştırmaya başlama: kullanıcıya `https://mcp.vidiq.com/mcp` adresini özel bağlayıcı olarak ekleyip giriş yapmasını söyle (Claude Code: `claude mcp add --scope user --transport http vidiq https://mcp.vidiq.com/mcp`, sonra `/mcp`). Veriyi hafızadan ya da tahminle doldurma. Araç adları `vidiq_` ile başlar; `outliers` = `vidiq_outliers`. Bir araç bağlantıda yoksa (dizinden eklenen sürümde `comment_insights` gibi araçlar eksik olabilir) o adımı "yapılamadı" diye yaz.
+4. Araştırma çağrılarının çoğu 5 kredi. Başta tahmini söyle; 50 krediyi aşacaksa önce sor. Kalan kredi işe yetmiyorsa başlamadan söyle ve daha küçük kapsam öner. Aynı veriyi iki kez çekme. Sonda harcananı yaz.
 5. Sonuç kısa olsun. İstenirse dosyaya yaz.
 
 ## Her işte geçerli kurallar
-- **Çarpan, ham izlenmeden önemlidir.** Video, aynı dönemdeki komşularının ortancasıyla kıyaslanır: `python3 scripts/komsu.py liste.tsv` (satır: `YYYY-AA-GG<TAB>izlenme<TAB>başlık`). Yol bu skill klasörüne göredir. Son 7 günün videosu çarpana girmez; ortancayı şimdiden geçtiyse "alt sınır" diye ayrıca yazılır. Shorts ve canlı yayın karışmaz.
+- **Çarpan, ham izlenmeden önemlidir.** Video, aynı dönemdeki komşularının ortancasıyla kıyaslanır: `python3 scripts/komsu.py liste.tsv` (satır: `YYYY-AA-GG<TAB>izlenme<TAB>başlık`). Yol bu skill klasörüne göredir. Tabloyu `channel_videos` sonucundan yaz; satır sayısının listedekiyle aynı olduğunu kontrol et. Son 7 günün videosu çarpana girmez; ortancayı şimdiden geçtiyse "alt sınır" diye ayrıca yazılır. Shorts ve canlı yayın karışmaz.
 - Kanalın izlenmesi bir anda değiştiyse (dönüm noktası) o andaki çarpanlar şişer. Öncesi ve sonrası ayrı okunur (`--bas`).
 - Format kadar konuya da bak: aynı kalıbın tutan ve tutmayan konuları yan yana yazılır (`--grup`).
 - **Tutmayanlara da bak.** Kötü videolarda da sık geçen özellik tutma sebebi değildir.
 - **Desen = en az 3 video**, niş için en az 3 farklı kanal. Tek video "desen" diye yazılmaz.
-- Her bulgunun kanıtı yanında: video adı, bağlantı (verildiyse), izlenme, çarpan, tarih. Süre verilmediyse yalnız uzun video varsayıldığını yaz.
+- Her bulgunun kanıtı yanında: video adı, bağlantı, izlenme, çarpan, tarih.
 - Her bulguya etiket: **herkes yapabilir** / **onun varlığını ister** (yüz, ün, bütçe, erişim, uzmanlık).
 - Sebep kesin dille yazılmaz ("veri şunu gösteriyor", "olabilir"). Gelir ve kitle tahmindir; gelir aralıkla, alt uç önde verilir. Gelir vaadi yapılmaz.
 - Birkaç yüz aboneli kanalın çarpanına ve çok izlenip neredeyse hiç beğenilmeyen videoya (ücretli gösterim olabilir) güvenme.

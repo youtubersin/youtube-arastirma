@@ -24,8 +24,11 @@ a = ap.parse_args()
 
 def duz(s): return s.replace("İ", "i").replace("ı", "i").replace("I", "i").casefold()   # Türkçe büyük/küçük harf
 
+try: satirlar = open(a.liste, encoding="utf-8-sig").read().splitlines()
+except (OSError, UnicodeDecodeError): sys.exit(f"dosya açılamadı ya da UTF-8 değil: {a.liste}")
+
 V, yeni = [], []
-for n, l in enumerate(open(a.liste, encoding="utf-8-sig"), 1):
+for n, l in enumerate(satirlar, 1):
     if not l.strip(): continue
     p = l.rstrip("\r\n").split("\t", 2)
     if len(p) != 3: sys.exit(f"satır {n}: sekmeyle ayrılmış 3 sütun gerekli")
