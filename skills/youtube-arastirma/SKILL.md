@@ -1,6 +1,6 @@
 ---
 name: youtube-arastirma
-description: vidIQ bağlantısıyla YouTube araştırması yapar (vidIQ MCP gerekir). Dokuz iş - kanal sökümü, niş sökümü ve gir/girme kararı, risk denetimi (tekrar eden içerik), gelir katmanları, yorum madenciliği, senaryo sökümü, başlık kalıpları, kapak fikirleri, video fikirleri; ayrıca sponsor taraması. Tetikleyiciler - "bu kanalı incele", "kanalı sök", "rakip analizi", "bu niş tutar mı", "kanalım riskte mi", "para kazanma kapanır mı", "gelirimi artır", "yorumlara bak", "izleyici ne istiyor", "senaryosunu çöz", "başlık öner", "kapak fikri", "video fikri", "kim sponsor oluyor".
+description: vidIQ bağlantısıyla YouTube araştırması yapar (vidIQ MCP gerekir). On bir iş - kanal sökümü, niş sökümü ve gir/girme kararı, risk denetimi (tekrar eden içerik), gelir katmanları, yorum madenciliği, senaryo sökümü, başlık kalıpları, kapak fikirleri, video fikirleri, dil köprüsü (başka dilde tutan formatı bulma), kanal takibi; ayrıca sponsor taraması ve görsel rapor. Tetikleyiciler - "bu kanalı incele", "kanalı sök", "rakip analizi", "bu niş tutar mı", "kanalım riskte mi", "para kazanma kapanır mı", "gelirimi artır", "yorumlara bak", "izleyici ne istiyor", "senaryosunu çöz", "başlık öner", "kapak fikri", "video fikri", "kim sponsor oluyor", "bu format Türkçede var mı", "başka dile taşı", "kanalı takip et", "geçen bakıştan beri ne değişti", "kanal raporu hazırla".
 license: MIT
 ---
 
@@ -16,7 +16,7 @@ Kullanıcının dilinde cevap ver; varsayılan Türkçe.
 5. Sonuç kısa olsun. İstenirse dosyaya yaz.
 
 ## Her işte geçerli kurallar
-- **Çarpan, ham izlenmeden önemlidir.** Video, aynı dönemdeki komşularının ortancasıyla kıyaslanır: `python3 scripts/komsu.py liste.tsv` (satır: `YYYY-AA-GG<TAB>izlenme<TAB>başlık`). Yol bu skill klasörüne göredir. Tabloyu `channel_videos` sonucundan yaz; satır sayısının listedekiyle aynı olduğunu kontrol et. Son 7 günün videosu çarpana girmez; ortancayı şimdiden geçtiyse "alt sınır" diye ayrıca yazılır. Shorts ve canlı yayın karışmaz.
+- **Çarpan, ham izlenmeden önemlidir.** Video, aynı dönemdeki komşularının ortancasıyla kıyaslanır: `python3 scripts/komsu.py liste.tsv` (satır: `YYYY-AA-GG<TAB>izlenme<TAB>başlık<TAB>video kimliği`; kimlik isteğe bağlı). Yol bu skill klasörüne göredir. Tabloyu `channel_videos` sonucundan yaz; satır sayısının listedekiyle aynı olduğunu kontrol et. Son 7 günün videosu çarpana girmez; ortancayı şimdiden geçtiyse "alt sınır" diye ayrıca yazılır. Shorts ve canlı yayın karışmaz.
 - Kanalın izlenmesi bir anda değiştiyse (dönüm noktası) o andaki çarpanlar şişer. Öncesi ve sonrası ayrı okunur (`--bas`).
 - Format kadar konuya da bak: aynı kalıbın tutan ve tutmayan konuları yan yana yazılır (`--grup`).
 - **Tutmayanlara da bak.** Kötü videolarda da sık geçen özellik tutma sebebi değildir.

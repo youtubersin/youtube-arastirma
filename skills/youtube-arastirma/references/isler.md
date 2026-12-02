@@ -59,5 +59,30 @@ Veri: 2 `outliers`: videonun **yeni açısı** ve izleyicinin **tanıdığı der
 Üç kaynak: kanalın kendi tutan formatları · nişindeki öne çıkanlar (biri kanaldan büyük olmayanlarla sınırlı) · komşu nişler. Kanal başına en çok 2 örnek. Her fikirde iki kanıt: kitle istiyor + bu kanal yapabilir. Aynısı değil, bir çevirmeyle (başka açı, kitle, süre, ters soru). Yapılmış video yeniden önerilmez.
 Çıktı: ~10 fikir, sıralı; başlık, çevirme, kanıt.
 
+## 10. Dil köprüsü
+Bir dilde tutan, hedef dilde az yapılmış formatı bulur. Veri: kaynak dilde 1 `outliers` (`language: en`, `publishedWithin: sixMonths`), hedef dil başına 1 `outliers` (o dilde yazılmış kelimelerle) **ve** 1 `youtube_search` (`type: ["video"]`, `publishedAfter` = 12 ay önce, `videoDuration` = formatın süresi (format 20 dakikanın iki yanına yayılıyorsa iki arama, ya da bakılmayanı yaz), `regionCode`). İki hedef dil ~25 kredi; sonuç yetmezse bir kez daha, kelimeleri değiştirerek ara.
+1. Formatı tarif et: konu + kalıp + süre. Kaynak dilde en az 3 farklı kanalda öne çıkmamışsa taşıma, "kanıt ince" de.
+2. Hedef dildeki kelimeler çeviri değil, izleyicinin söylediği kelimeler olsun (en az iki ayrı deneme). `outliers` yalnız başlıkta eşleşeni getirebilir; tek başına "boş" kararı verdirmez. İlk aramada 3 kanal çıktıysa (DOLU) ikincisi gerekmez; diğer kararlar iki arama ister, eksikse "ön karar" yaz.
+3. Aynı kelimeyi taşıyan başka formatı sayma (nostalji şarkı listesi, eşya listesi değildir). Shorts ayrı.
+4. Her hedef dil için karar, son 12 aya göre:
+   - **DOLU:** 3 ya da fazla kanal aynı formatı yapıyor.
+   - **AÇILIYOR:** 1-2 kanal yapıyor, en az bir videosu kanal ortalamasının 3 katını geçmiş.
+   - **TUTMAMIŞ:** 1-2 kanal denemiş, hiçbiri geçmemiş.
+   - **BOŞ GÖRÜNÜYOR:** iki aramada da yok. Talep kanıtı ara: eski ama çok izlenen video ya da `keyword_research`. Yoksa "talep bilinmiyor" yaz.
+5. Yerelleştirme: konunun hangi parçası o ülkede yaşanmadı (marka, ürün, bayram, kanun)? O parçalar yerel karşılığıyla değişir. Video çevrilmez, yapı alınır; metin, görsel ve ses yeniden yapılır.
+Çıktı: format, kaynak kanıtı, dil dil karar tablosu (video, kanal, izlenme, tarih), yerelleştirme notu, her uygun dil için 3 başlık, ne arandığı ve neye bakılmadığı.
+
+## 11. Kanal takibi
+Veri: `channel_videos` (long, son). Kanal başına 5 kredi.
+1. Kullanıcının çalışma klasöründe `takip/<kanal>/YYYY-AA-GG.tsv` olarak kaydet (skill klasörüne değil). 4. sütuna video kimliğini yaz; başlık değişikliği ancak böyle görülür. İlk kayıtta kıyas yoktur, söyle.
+2. Sonraki bakışta aynı sayıda video çek, yeni dosya yaz: `python3 scripts/takip.py eski.tsv yeni.tsv`.
+3. Yorumla: yeni video hangi formatta, eski hangi video yeniden yürüyor, başlık neden değişmiş olabilir. "Listeden çıkan" silinmiş demek değildir; kanaldan kontrol et. Eski videoların izlenmesi hep artar; toplam artışa değil, hangisinin ayrıştığına bak.
+4. İki kayıt arası 14 günden kısaysa format kararı verme.
+Takip kendiliğinden çalışmaz; kullanıcı istediğinde yapılır.
+Çıktı: değişen en çok 5 şey, her birinin yanında kullanıcı için sıradaki iş.
+
+## Ek: Görsel rapor
+Kullanıcı "rapor", "grafik" ya da "görsel" derse: `python3 scripts/rapor.py liste.tsv rapor.html --ad "Kanal" --grup "a,b,c" [--bas YYYY-AA-GG] [--notlar notlar.md]`. Kredi harcamaz, eldeki tabloyu kullanır. Dersler `notlar.md` dosyasına yazılır (`## Başlık`, `- madde`). En çok 3 grup. 4. sütunda video kimliği varsa başlıklar bağlantı olur. Bitince dosyanın yerini söyle.
+
 ## Ek: Sponsor taraması
 `youtube_sponsorship_search`: benzer kanallara kim sponsor oluyor (`channelIds` ya da `niche` + `language`), kim tekrar geliyor (`sort: repeat_channels`). `channelIds` ile arama ortaklık (affiliate) linklerini de sayar; ücretli sponsorluk için `dealTypes: ["sponsorship"]` ver. Sonuç yok = tespit yok, sponsor yok demek değil. Çıktı: marka, ne satıyor, örnek video, neden uyar. İstenirse mesaj taslağı yazılır; gönderen kullanıcıdır.
