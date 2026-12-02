@@ -16,12 +16,12 @@ Kullanıcının dilinde cevap ver; varsayılan Türkçe.
 5. Sonuç kısa olsun. İstenirse dosyaya yaz.
 
 ## Her işte geçerli kurallar
-- **Çarpan, ham izlenmeden önemlidir.** Video, aynı dönemdeki komşularının ortancasıyla kıyaslanır: `python3 scripts/komsu.py liste.tsv` (satır: `YYYY-AA-GG<TAB>izlenme<TAB>başlık`). Yol bu skill klasörüne göredir. Son 7 günün videosu, Shorts ve canlı yayın karışmaz.
+- **Çarpan, ham izlenmeden önemlidir.** Video, aynı dönemdeki komşularının ortancasıyla kıyaslanır: `python3 scripts/komsu.py liste.tsv` (satır: `YYYY-AA-GG<TAB>izlenme<TAB>başlık`). Yol bu skill klasörüne göredir. Son 7 günün videosu çarpana girmez; ortancayı şimdiden geçtiyse "alt sınır" diye ayrıca yazılır. Shorts ve canlı yayın karışmaz.
 - Kanalın izlenmesi bir anda değiştiyse (dönüm noktası) o andaki çarpanlar şişer. Öncesi ve sonrası ayrı okunur (`--bas`).
 - Format kadar konuya da bak: aynı kalıbın tutan ve tutmayan konuları yan yana yazılır (`--grup`).
 - **Tutmayanlara da bak.** Kötü videolarda da sık geçen özellik tutma sebebi değildir.
 - **Desen = en az 3 video**, niş için en az 3 farklı kanal. Tek video "desen" diye yazılmaz.
-- Her bulgunun kanıtı yanında: video adı, bağlantı, izlenme, çarpan, tarih.
+- Her bulgunun kanıtı yanında: video adı, bağlantı (verildiyse), izlenme, çarpan, tarih. Süre verilmediyse yalnız uzun video varsayıldığını yaz.
 - Her bulguya etiket: **herkes yapabilir** / **onun varlığını ister** (yüz, ün, bütçe, erişim, uzmanlık).
 - Sebep kesin dille yazılmaz ("veri şunu gösteriyor", "olabilir"). Gelir ve kitle tahmindir; gelir aralıkla, alt uç önde verilir. Gelir vaadi yapılmaz.
 - Birkaç yüz aboneli kanalın çarpanına ve çok izlenip neredeyse hiç beğenilmeyen videoya (ücretli gösterim olabilir) güvenme.

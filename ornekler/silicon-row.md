@@ -12,12 +12,12 @@ Kanal: [SILICON ROW](https://www.youtube.com/channel/UCKXGvCTGr6Jek_XaDq5izdw) �
 - Yükseliş sürmedi: 27 Ekim sonrası ilk 11 videonun ortancası 60,5 B, sonraki 11 videonunki 6,9 B (11-26 Kasım). Son videolar izlenme toplamaya devam ediyor olabilir.
 
 ## Formatlar (27 Ekim - 26 Kasım, 22 video)
-| Başlıkta | Video | Ortanca | En az - en çok |
-|---|---|---|---|
-| Gadgets | 5 | 76,7 B | 52,8 B - 508,8 B |
-| Dumbest, gadget dışı | 4 | 30,5 B | 2,7 B - 46,9 B |
-| BANNED | 4 | 6,5 B | 0,9 B - 127,1 B |
-| Diğerleri | 9 | 1,0 B | 0,3 B - 60,5 B |
+| Başlıkta | Video | Ortanca | En az - en çok | Komşusunu geçen |
+|---|---|---|---|---|
+| Gadgets | 5 | 76,7 B | 52,8 B - 508,8 B | 5/5 |
+| Dumbest, gadget dışı | 4 | 30,5 B | 2,7 B - 46,9 B | 2/4 |
+| BANNED | 4 | 6,5 B | 0,9 B - 127,1 B | 2/4 |
+| Diğerleri | 9 | 1,0 B | 0,3 B - 60,5 B | 2/9 |
 
 - **Aynı kalıp, farklı konu:** Dumbest kalıbı fast food'da 46,6 B, 80'ler modasında 2,7 B. BANNED kalıbı oyuncakta 127 B, arabada 895.
 - Çarpanlar burada yanıltıcı: en iyi video 498x görünüyor çünkü komşu ortancası yalnız ~1.000. Bu yüzden grup ortancasına bakıldı.

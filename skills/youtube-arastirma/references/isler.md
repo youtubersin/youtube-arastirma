@@ -3,8 +3,8 @@
 ## 1. Kanal sökümü
 Veri: `channel_stats`, `channel_videos` (long, son; gerekirse popular), `similar_channels` ya da `outliers` (1 arama), 2-3 `video_transcript`. ~30-40 kredi.
 1. Son uzun videoları listele, `komsu.py` çalıştır. Öne çıkan: komşu ortancasının ≥2 katı. Tutmayan: ≤0,5. Betik UYARI verirse `--bas` ile dönüm noktası sonrasını, `--grup` ile formatları ayrı oku.
-2. Dönüm noktası: ortanca kalıcı değişti mi? Tek patlama dönüm noktası değildir.
-3. Formatlara ayır; her format için "kaçta kaç komşusunu geçti". Başlık kalıbı (boşluklar köşeli ayraçla), kapak parçaları, süre.
+2. Dönüm noktası adayı: sonrasındaki en az 5 videonun ortancası öncekinin 3 katı ya da fazlası. `--bas`a o videonun tarihini ver; bir de onu dışarıda bırakıp bak. Ortanca korunuyorsa dönüm gerçektir, korunmuyorsa tek patlamadır.
+3. Formatlara ayır; her format için "kaçta kaç komşusunu geçti" (`--grup` yazar, elle sayma). Başlık kalıbı (boşluklar köşeli ayraçla), kapak parçaları, süre.
 4. Taşınır mı: aynı format benzer en az 2 kanalda da tutuyor mu?
 5. En iyi 2-3 ve bir zayıf videonun ilk 30 saniyesi: iyi olanda olup zayıfta olmayan ne? İkisi aynı kalıptaysa fark girişte değil, konu ya da başlıkta aranır. Uzun transkript pahalıdır (40 dk ≈ 10 bin token); en çok 2-3 tane oku.
 6. Nasıl kazanıyor: açıklamalardaki ürün, liste, ortaklık, sponsor.
@@ -12,10 +12,11 @@ Kullanıcının kendi kanalıysa ek: son 4-6 video ortancaya göre nerede, hangi
 Çıktı: tek cümle neden tutuyor · öne çıkanlar · formatlar · tutmayanlar · giriş kalıbı · gelir · kullanıcı için en çok 5 ders, her birinin yanında sıradaki iş.
 
 ## 2. Niş sökümü ve karar
-Veri: `channel_search` (breakoutChannel), `outliers` (biri `maxSubscribers` ile küçük kanallar), seçilen kanallar için `channel_videos`. ~50-80 kredi, önce sor.
+Not: `similar_channels` geçmişi karışık kanallarda alakasız sonuç verebilir; sonuçları tek tek konuya göre ele.
+Veri: `channel_search` (breakoutChannel, limit 20; yarısı konu dışı çıkabilir), `outliers` (biri `maxSubscribers` ile küçük kanallar), seçilen kanallar için `channel_videos`. ~50-80 kredi, önce sor.
 1. 10+ konu içi kanal; kullanıcının ölçütü yoksa varsayılan: son 4 ayda yüklemeye başlamış, 100 binin altında abone, kanal ortalamasının çok üstünde videosu var, hâlâ yüklüyor. 10 kanal çıkmıyorsa "örneklem ince" de.
 2. Asıl sınav: yeni açılan kanallar tutunuyor mu? On köklü kanal ve sıfır yeni kanal = kapalı.
-3. 3-5 desen (her biri 3+ kanal), ölü sürümler (aynı söz, tutmamış), yıpranan kelimeler.
+3. 3-5 desen (her biri 3+ kanal), ölü sürümler (aynı söz, tutmamış), yıpranan kelimeler. Bir kelime tutan ve tutmayan bütün başlıklarda varsa (ör. "ücretsiz") tutma sebebi sayılmaz.
 4. Kimsenin denemediği birleşim: iki deseni birleştir ya da formatı başka dile/kitleye taşı. "Boş" demeden önce ne arandığını yaz.
 Çıktı: GİR / FARKLA GİR / GİRME, tek cümle gerekçe, kanıt, ilk 3 başlık, reklam dışı gelir yolu, riskler.
 
@@ -46,11 +47,12 @@ Her adımı etiketle: kanca, söz, bedel, açık döngü, kanıt, yeniden kanca,
 Çıktı: zaman damgalı adımlar + boş iskelet. Metin kopyalanmaz, iskelet yeni konuya uygulanır.
 
 ## 7. Başlık kalıpları
-Veri: 2 `outliers` (biri konu, biri komşu niş; dil ayrı), finalistler için `score_title` (başlık başına 5).
-Tutan başlığı kalıba çevir. Etiketle: **kanıtlı** (bu nişte ya da kendi kanalında tutmuş) / **denenmemiş**. 10 başlık, en az 4 farklı desen (gizli gerçek, kestirme, senin için denedim, uyarı, sırala/karşılaştır, tek kişiye konuş, büyük değişim), ≤60 karakter; boşluk yapımcının gururuyla değil izleyicinin isteğiyle dolar. Kanalın son başlıklarıyla birlikte tek kalıp yarıyı geçmesin. En iyi 3-4 tanesi puanlanır.
+Veri: 2 `outliers` (biri konu, biri komşu niş; dil ayrı), finalistler için `score_title` (başlık başına 5). vidIQ yoksa kanıt yalnız kanalın tablosudur; puan yerine en iyi 3 başlık gerekçesiyle seçilir.
+vidIQ puanında birkaç puanlık fark karar sebebi değildir; eşitse kanalda daha az kullanılan kalıbı seç.
+Tutan başlığı kalıba çevir. Etiketle: **kanıtlı** (bu nişte ya da kendi kanalında tutmuş) / **denenmemiş**. 10 başlık, en az 4 farklı desen (gizli gerçek, kestirme, senin için denedim, uyarı, sırala/karşılaştır, tek kişiye konuş, büyük değişim), ≤60 karakter; boşluk yapımcının gururuyla değil izleyicinin isteğiyle dolar. **Kanıtlı** = kalıpta en az 3 olgun video ve yarıdan fazlası komşusunu geçmiş; daha azı "zayıf kanıt". Kanalın son 10 başlığı ile öneriler birlikte sayılınca tek kalıp yarıyı geçmesin (kalıp = boşluklu cümle iskeleti, tek kelime değil). Kanalın kendi kalıbı ayrı desen sayılabilir. Gerçek deneme ya da iddia isteyen başlığın yanına "yapılmalı" ya da "doğrulanmalı" yaz. En iyi 3-4 tanesi puanlanır.
 
 ## 8. Kapak fikirleri
-Veri: 2 `outliers`: videonun **yeni açısı** ve izleyicinin **tanıdığı dert**; 30+ kapağın görseli açılıp yan yana bakılır (`vidiq_get_images` ya da kapak bağlantıları); bakılamıyorsa söyle ve yazıyla sınırlı kal. Sonra `similar_thumbnails`.
+Veri: 2 `outliers`: videonun **yeni açısı** ve izleyicinin **tanıdığı dert**; 30+ kapağın görseli açılıp yan yana bakılır (`vidiq_get_images` ya da kapak bağlantıları); bakılamıyorsa söyle ve yazıyla sınırlı kal. `similar_thumbnails` konu dışı sonuç verebilir; ilk sayfa alakasızsa kullanma, aramayı tekrarlama.
 "Yüksek kontrast" gibi genel not yok: hangi nesne, hareket, kelime, nerede. Her fikir bir yeni açı + bir tanıdık dert deseninden kurulur. 3 gerçekten farklı fikir (YouTube'un Test et ve karşılaştır özelliği için). Yazı başlığı tekrar etmez. Adaylar `score_thumbnail` ile puanlanır. Gerçek kişinin yüzü üretilmez, kendi fotoğrafı kullanılır. Görsel üretme aracı bağlıysa maliyeti önce söyle, değilse yalnız fikri tarif et.
 
 ## 9. Video fikirleri
@@ -58,7 +60,7 @@ Veri: 2 `outliers`: videonun **yeni açısı** ve izleyicinin **tanıdığı der
 Çıktı: ~10 fikir, sıralı; başlık, çevirme, kanıt.
 
 ## Ek: Sponsor taraması
-`youtube_sponsorship_search`: benzer kanallara kim sponsor oluyor (`channelIds` ya da `niche` + `language`), kim tekrar geliyor (`sort: repeat_channels`). Sonuç yok = tespit yok, sponsor yok demek değil. Çıktı: marka, ne satıyor, örnek video, neden uyar. İstenirse mesaj taslağı yazılır; gönderen kullanıcıdır.
+`youtube_sponsorship_search`: benzer kanallara kim sponsor oluyor (`channelIds` ya da `niche` + `language`), kim tekrar geliyor (`sort: repeat_channels`). `channelIds` ile arama ortaklık (affiliate) linklerini de sayar; ücretli sponsorluk için `dealTypes: ["sponsorship"]` ver. Sonuç yok = tespit yok, sponsor yok demek değil. Çıktı: marka, ne satıyor, örnek video, neden uyar. İstenirse mesaj taslağı yazılır; gönderen kullanıcıdır.
 
 ## vidIQ yoksa
 Araştırma elle verilen veriyle de yürür; kapsam daralır, bunu baştan söyle.
@@ -66,4 +68,5 @@ Araştırma elle verilen veriyle de yürür; kapsam daralır, bunu baştan söyl
 2. **Senaryo:** YouTube'da açıklamanın altındaki "Transkripti göster" metni yapıştırılır.
 3. **Yorum:** en az 3 videonun üst yorumları yapıştırılır.
 4. **Kendi kanalı:** YouTube Studio > Analizler > Gelişmiş mod > dışa aktar (CSV); gerekli sütunlar seçilip tabloya çevrilir.
+5. **Yalnız tablo varsa:** kanal sökümünde 1-3. adımlar yapılır. 4-6. adımlar, kapak ve süre için "bakılamadı: veri yok" yazılır, boşluk doldurulmaz. Sonda en çok 2 eksik veri istenir.
 Yapılabilen: kanal sökümü, risk denetimi, yorum, senaryo, başlık, video fikri. Eksik kalan: benzer kanal araması, öne çıkan video taraması, başlık ve kapak puanı, sponsor taraması. Niş kararı bu veriyle kesinleşmez.

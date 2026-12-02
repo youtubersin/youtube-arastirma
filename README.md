@@ -52,6 +52,8 @@ Claude olmadan da kullanılır. Her videoyu kendi dönemindeki komşularıyla k�
 ```bash
 python3 skills/youtube-arastirma/scripts/komsu.py ornekler/silicon-row.tsv --bugun 2026-12-03 --bas 2026-10-27 --grup "gadgets,dumbest,banned"
 ```
+`--bas` dönüm noktası sonrasını ayırır, `--grup` formatları kıyaslar, `--hepsi` bütün çarpanları yazar.
+
 Tablo satırı: `2026-11-03<TAB>508845<TAB>Video başlığı`
 
 ## Örnek
@@ -62,7 +64,7 @@ Tablo satırı: `2026-11-03<TAB>508845<TAB>Video başlığı`
 - Risk denetimi YouTube'un kararı değildir; temiz sonuç güvence sayılmaz.
 - Silinen ya da para kazanması kapanan kanalların verisine bakmaz.
 - YouTube ya da vidIQ'nun resmî aracı değildir.
-- **Denenenler:** hesap betiği, kanal sökümü (kapak ve gelir yolları hariç), 3 videoda yorum, 1 sponsor araması. Diğer işler, vidIQ'suz kullanım ve zip ile yükleme henüz denenmedi. Hata görürsen Issues'a yaz.
+- **Denenenler (3 Aralık 2026, her biri bir ya da iki kez):** hesap betiği, kanal sökümü (gelir yolları hariç), niş kararı, risk denetimi, gelir katmanları, yorum, senaryo sökümü, başlık, sponsor araması, vidIQ'suz kanal sökümü ve başlık. Kapakta yalnız referans panosu ve fikir denendi; görsel üretimi ve kapak puanı denenmedi. Zip ile yükleme denenmedi. Hata görürsen Issues'a yaz.
 
 ## Lisans
 MIT. Skill klasöründeki iki lisans dosyası birlikte geçerlidir; kopyalarken ikisini de bırak.
