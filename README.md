@@ -94,4 +94,4 @@ python3 skills/youtube-arastirma/scripts/takip.py takip/kanal/2026-12-03.tsv tak
 MIT. Skill klasöründe iki lisans dosyası var: biri bu reponun, diğeri yöntemin uyarlandığı MIT lisanslı kaynağın. İkisi birlikte geçerlidir; kopyalarken ikisini de bırak.
 
 ---
-Ersin Seven · [YouTube](https://www.youtube.com/@youtubersinn) · [X](https://x.com/youtubersinn) · [Skool topluluğu](https://www.skool.com/youtubersin-5566/about)
+Ersin Seven · [YouTube](https://www.youtube.com/@youtubersinn) · [X](https://x.com/youtubersinn) · [Instagram](https://www.instagram.com/youtubersincom/) · [Skool topluluğu](https://www.skool.com/youtubersin-5566/about)
